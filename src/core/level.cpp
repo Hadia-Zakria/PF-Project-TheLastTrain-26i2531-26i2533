@@ -88,7 +88,7 @@ bool loadInitialState(const char* filename,
                       	 bool energyFound=false,timeFound=false,scoreFound=false;
                       	 ifstream file(filename);
                       	 if(!file.is_open()){
-                      	 	cout<<"Could not open the file successfully"<<endl;
+                      	 	cout<<"Could not open the intitial state file successfully"<<endl;
                       	 	return false;
 						   }
 						 char line[MAX_LINE_LEN];
@@ -279,6 +279,7 @@ bool loadInitialState(const char* filename,
 						    	file.close();
 						    	return false;
 							}
+							inventoryCount = 0;
 							for(int i=0;i<MAX_INVENTORY_CAPACITY;i++){
 								inventory[i]=ENT_NONE;
 							}
@@ -288,9 +289,157 @@ bool loadInitialState(const char* filename,
 						    file.close();
 						    return true;
 }
-		
-		
-		
+	
+	
+	
+const int room1Col=9;
+const int roomWidth=11;
+const int nextRoom=12;
+const int firstConnCol=20;
+const int nextConn=12;
+const int floorCol=11;
+const int connPerF=ROOMS_PER_FLOOR -1;
+
+char convertSymbol(char symbol){
+	if(symbol=='D')
+	   return CONN_DOOR;
+	if(symbol=='W')
+	   return CONN_WINDOW ;
+	if(symbol=='L')
+	   return CONN_LOCKED_DOOR;
+	if(symbol=='#')
+	   return CONN_SOLID_WALL;
+	if(symbol==' ' || symbol=='1')
+	   return CONN_NONE;
+	return '\0';
+}
+
+char getChar(const char* line,int len, int col){
+	if(col<0 || col>=len){
+		return ' ';
+	}
+	return line[col];
+}
+
+bool validSymbol(char symbol){
+	switch (symbol){
+		case ENT_MASTER_KEY: return true;
+		case ENT_ENERGY_PACK: return true;
+		case ENT_EMERGENCY_TOOLKIT: return true;
+		case ENT_CLUE_4: return true;
+		case ENT_FUSE: return true;
+		case ENT_CAT: return true;
+		case ENT_CONTROL_PANEL: return true;
+		case ENT_LIFT_PASS: return true;
+		case ENT_PASSENGER: return true;
+		case ENT_MEDICAL_KIT : return true;
+		case ENT_EMERGENCY_CARD: return true;
+		case ENT_CLUE_2: return true;
+		case ENT_CLUE_7: return true;
+		case ENT_CABINET_TRAIN_KEY: return true;
+		case ENT_CAT_CARRIER: return true;
+		case ENT_OBSERVATION_TOKEN: return true;
+		default: return false;
+	}	    
+}
+
+	
+	
+bool loadBuildingMap(const char* filename,
+                     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
+                     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+                     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]){
+                     	ifstream file(filename);
+                      	 if(!file.is_open()){
+                      	 	cout<<"Could not open the map file successfully"<<endl;
+                      	 	return false;
+						   }
+						 for(int i=0;i<NUM_FLOORS;i++){
+						 	for(int j=0;j<ROOMS_PER_FLOOR - 1;j++){
+						 		horizontalConn[i][j]=CONN_NONE;
+							 }
+							 for(int k=0;k<ROOMS_PER_FLOOR;k++){
+							 	entityCounts[i][k]=0;
+							 	for(int h=0;h<MAX_ENTITIES_PER_ROOM;h++){
+							 		roomEntities[i][k][h]=ENT_NONE;
+								 }
+							 }
+						 }
+						 
+						 char line[MAX_LINE_LEN];
+						 int floorCount=0;
+						 while(file.getline(line,MAX_LINE_LEN)){
+						 	int len=strlen(line);
+							 if(getChar(line,len,8)!='|')
+							     continue;
+							 if(getChar(line,len,10)!='F')
+							     continue;
+							 if(getChar(line,len,12)!='-')
+							     continue;
+							 if(getChar(line,len,13)!='R')
+							     continue;
+							 char floorChar=getChar(line,len,floorCol);
+							 if(floorChar<'1' || floorChar>'5'){
+							 	cout<<"Invalid floor number in map"<<endl;
+							 	file.close();
+							 	return false;
+							 }
+							 floorCount++;
+							 int connCol[connPerF];
+							 for(int i=0;i<connPerF;i++){
+							 	connCol[i]=firstConnCol+(nextConn*i);
+							 }
+							 int floorInd = floorChar - '0' - 1;
+							 for(int i=0;i<connPerF;i++){
+							 	char symbol=getChar(line,len,connCol[i]);
+							 	char convert=convertSymbol(symbol);
+							 	if(convert=='\0'){
+							 	cout<<"Invalid connection in map at floor"<<floorChar<<endl;
+							 	file.close();
+							 	return false;
+							 }
+							 	horizontalConn[floorInd][i]=convert;
+							}
+							 if(!file.getline(line,MAX_LINE_LEN)){
+							 	cout<<"Error:The line doesn't exist"<<endl;
+							 	file.close();
+							 	return false;
+							 }
+							int len2=strlen(line);
+							for(int i=0;i<ROOMS_PER_FLOOR ;i++){
+								int startCol=room1Col+(nextRoom*i);
+								int endCol=startCol+roomWidth-1;
+								for(int j=startCol;j<=endCol;j++){
+									char symbol=getChar(line,len2,j);
+								if(symbol==' ')
+								    continue;
+								if(!validSymbol(symbol)){
+								cout<<"Error:invalid entity at floor"<<floorChar<<"and room"<<i+1<<endl;
+							 	file.close();
+							 	return false;
+								}
+								if(entityCounts[floorInd][i]>=MAX_ENTITIES_PER_ROOM){
+									cout<<"Error:Entities per room has reached its maximum capacity"<<endl;
+									file.close();
+							 	    return false;
+								}
+								int index=entityCounts[floorInd][i];
+								roomEntities[floorInd][i][index]=symbol;
+								entityCounts[floorInd][i]++;
+							}
+							}
+							if(floorCount==NUM_FLOORS){
+								break;
+							}
+	    }
+	    if(floorCount!=NUM_FLOORS){
+	    	cout<<"Error:The map doesn't contain all floors"<<endl;
+			file.close();
+		    return false;
+		}
+		file.close();
+		return true;
+}
 		
 		
 		
