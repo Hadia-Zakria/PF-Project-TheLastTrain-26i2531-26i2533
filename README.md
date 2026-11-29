@@ -1,40 +1,111 @@
-# The Last Train 🚂
+# 🚆 THE LAST TRAIN
 
-> *Five floors. Twenty rooms. Limited energy. The final train is waiting—and the clock is ticking.*
+*A 2D Grid-Based Rescue and Building Exploration Game*
 
-**The Last Train** is a grid-based survival, puzzle, and rescue adventure game written in C++. Trapped inside a sprawling 5-floor facility with dwindling energy and time, you must explore locked corridors, restore power to broken transit systems, rescue stranded survivors, and crack a security code to reach the boarding platform before it's too late.
+## 🎮 About the Game
 
----
+**THE LAST TRAIN** is a C++-based, text-driven building exploration and rescue game. The player explores a five-floor facility containing 20 interconnected rooms, searching for essential items, solving puzzles, unlocking restricted areas, and rescuing people and animals stranded inside the building.
 
-## 🎮 Story & Mission
-A lockdown has sealed off a multi-level transit facility just as the final evacuation train prepares to depart from the top floor. You are the last responder inside. 
+The ultimate goal is to prepare and board the last train before running out of Energy or Time.
 
-To escape and earn a full rescue victory, you must navigate the building's 20 interconnected rooms (`F1-R1` through `F5-R4`) to complete critical rescue and recovery objectives:
-* **Rescue the Injured Passenger:** Locate the Medical Kit (`%`) on Floor 4 and treat the stranded passenger (`!`) before evacuating.
-* **Save the Stranded Cat:** Track down the Cat Carrier (`@`) in the Floor 5 Storage Room and safely secure the cat on Floor 3.
-* **Restore Facility Power:** Find the missing Fuse (`*`), install it at the Floor 3 Control Panel (`;`), and grab the Lift Pass (`(`) to bring **Lift 2** back online.
-* **Crack the Security Cabinet:** Uncover three hidden clue digits scattered across different floors (`4`, `2`, and `7`) to unlock the Security Cabinet (`A`) and claim the **Train Key**.
-* **Board the Last Train:** Make your way to the Floor 5 Boarding Platform (`F5-R2`), prepare the train, and escape.
+Throughout the game, players must carefully plan their movements, manage limited resources, collect clues, unlock security systems, and restore the building's transportation facilities to complete the mission successfully.
 
----
+## 🎯 Main Objectives
 
-## 🧭 Gameplay Mechanics
+The player must complete several objectives during the mission:
 
-### Resource Management
-Every move counts. You start with **100 Energy** and **50 Time**—if either hits `0`, the mission ends in failure.
-* **Navigation Costs:** Moving through doors or staircases drains `-2 Energy / -1 Time`, vaulting through windows takes `-3 Energy / -2 Time`, and riding lifts costs `-4 Energy / -3 Time`.
-* **Actions:** Inspecting rooms, picking up items, and interacting with terminals each cost `-1 Energy / -1 Time`.
-* **Pickups & Boosts:** Scavenge **Energy Packs** (`+25 Energy`), an **Emergency Toolkit** (`+15 Energy`), and an **Observation Token** (`+15 Time`) to stay alive.
+- Explore the five-floor building and navigate between its rooms.
+- Find the Master Key to access locked areas.
+- Discover three hidden clue digits to solve the security cabinet puzzle.
+- Unlock the cabinet using the code **427** and obtain the Train Key.
+- Find the Medical Kit and rescue the injured passenger.
+- Collect the Cat Carrier and safely rescue the stranded cat.
+- Find and install the Fuse to restore Lift 2.
+- Obtain the Lift Pass to enable normal lift operation.
+- Reach the boarding platform and prepare the final train.
 
-### Facility Layout & Transit
-* **5 Floors, 20 Rooms:** Navigate lobbies, archives, labs, medical wings, and control rooms connected by bidirectional doors, staircases, and vaultable windows.
-* **Lift 1 & Lift 2:** Lift 1 shuttles freely between Floors 1 and 2. Lift 2 connects the upper floors (`F2`, `F4`, `F5`)—use an **Emergency Access Card** (`$`) for up to 3 emergency rides, or repair the fuse system for unlimited travel.
-* **Save & Resume:** Pause your run anytime with full session state persistence (`savegame.txt`) and view a complete performance breakdown (`game_summary.txt`) at the end of every run.
+## 🏢 Building Layout
 
----
-## Directory Structure
+The game environment consists of five floors, each containing four rooms, making a total of 20 rooms.
+
+| Floor | Room 1 | Room 2 | Room 3 | Room 4 |
+|---|---|---|---|---|
+| Floor 1 | Entrance Lobby | Reception | Waiting Area | Utility Room |
+| Floor 2 | Lounge | Archive | Lab | Meeting Room |
+| Floor 3 | Stairwell Annex | Security Vestibule | Animal Room | Control Room |
+| Floor 4 | First Aid Station | Medical Room | Maintenance Corridor | Office |
+| Floor 5 | Security Room | Train Boarding Platform | Storage Room | Observation Deck |
+
+Each room has a unique identifier, such as `F1-R1` or `F5-R4`.
+
+### Navigation System
+
+Players can move between rooms using different types of connections:
+
+- **Doors:** Connect designated rooms and allow normal movement.
+- **Windows:** Provide alternative routes between certain rooms.
+- **Locked Door:** Requires the Master Key to access.
+- **Staircases:** Connect specific floors.
+- **Lift 1:** Provides transportation between Floors 1 and 2.
+- **Lift 2:** Connects designated rooms on Floors 2, 4, and 5. Its normal operation requires the Fuse and Lift Pass.
+
+## 🔑 Important Items and Puzzles
+
+The building contains several objects that help the player progress through the mission.
+
+| Item | Purpose |
+|---|---|
+| Master Key | Unlocks the restricted door |
+| Energy Packs | Restore 25 Energy each |
+| Emergency Toolkit | Restores 15 Energy |
+| Clue Digits (4, 2, 7) | Reveal the security cabinet code |
+| Fuse | Restores Lift 2 when installed |
+| Lift Pass | Authorizes normal Lift 2 operation |
+| Medical Kit | Required to rescue the injured passenger |
+| Cat Carrier | Required to secure the stranded cat |
+| Emergency Access Card | Provides limited emergency lift trips |
+| Observation Token | Restores 15 Time |
+| Train Key | Used to prepare the final train |
+
+### Security Cabinet Puzzle
+
+Three hidden digits are distributed throughout the building:
+
+- Digit 4: Security Vestibule (F3-R2)
+- Digit 2: Maintenance Corridor (F4-R3)
+- Digit 7: Security Room (F5-R1)
+
+Finding all three digits reveals the cabinet code:
+
+**427**
+
+Successfully unlocking the cabinet provides the Train Key.
+
+## ⚡ Energy and Time System
+
+Energy and Time are the two main resources that determine how long the player can survive during the mission.
+
+Both resources are initially set to 100 and cannot exceed this maximum.
+
+- Successful movement consumes Energy and Time.
+- Window traversal consumes more resources than ordinary movement.
+- Lift journeys also consume Energy and Time.
+- Inspecting rooms and collecting or using items consume resources.
+- Energy Packs and the Emergency Toolkit restore Energy.
+- The Observation Token restores Time.
+
+If either Energy or Time reaches zero before the mission is completed, the game ends in defeat.
+
+Players must therefore make strategic decisions about exploration, movement, item collection, and mission progression.
+
+## 📁 Repository Structure
+
+The project is organized into separate directories to keep the source code, configuration, game data, output files, and documentation organized.
+
 ```text
-├── include/                # Modular C++ header files
+THE_LAST_TRAIN/
+│
+├── include/
 │   ├── config.h
 │   ├── state.h
 │   ├── level.h
@@ -44,45 +115,108 @@ Every move counts. You start with **100 Energy** and **50 Time**—if either hit
 │   ├── logger.h
 │   ├── util.h
 │   └── viewer_iface.h
-├── src/core/               # Core simulation and console interface source files
-│   ├── main_core.cpp
-│   ├── level.cpp
-│   ├── simulator.cpp
-│   ├── physics.cpp
-│   ├── switches.cpp
-│   ├── logger.cpp
-│   ├── util.cpp
-│   └── viewer_iface_core.cpp
-├── data/                   # Static map, initial metrics, and deterministic test inputs
+│
+├── src/
+│   └── core/
+│       ├── main_core.cpp
+│       ├── level.cpp
+│       ├── simulator.cpp
+│       ├── physics.cpp
+│       ├── switches.cpp
+│       ├── logger.cpp
+│       ├── util.cpp
+│       └── viewer_iface_core.cpp
+│
+├── data/
 │   ├── building.txt
-│   └── initial-state.txt
-├── out/                    # Generated session saves and final reports
+│   ├── initial-state.txt
+│   └── [input test files]
+│
+├── out/
 │   ├── savegame.txt
 │   └── game_summary.txt
-└── docs/                   # Architectural blueprints, flowcharts, and UI previews
-    ├── Project_Diagram.jpg
-    ├── Flowchart.png
-    └── ConsoleUI.png
+│
+├── docs/
+│   ├── Project_Diagram.jpg
+│   ├── Flowchart.png
+│   └── ConsoleUI.png
+│
+└── README.md
+```
 
-🏆 Scoring System
-Earn up to 520 points for a 100% completion run:
+### 📂 Directory and File Descriptions
 
-Passenger Rescued: +100 pts
+#### 1. `include/` — Header Files
 
-Cat Secured: +100 pts
+Contains the header files that define the project's configuration, data structures, function declarations, and interfaces.
 
-Train Prepared & Boarded: +100 pts
+- `config.h` – Game configuration and constant definitions.
+- `state.h` – Game state and player-related data structures.
+- `level.h` – Building layout and level-related declarations.
+- `simulator.h` – Game simulation and gameplay declarations.
+- `physics.h` – Movement and resource-related logic declarations.
+- `switches.h` – Interaction and switch-related declarations.
+- `logger.h` – Logging functionality.
+- `util.h` – General utility functions.
+- `viewer_iface.h` – Interface for the game viewer.
 
-Full Mission Victory Bonus: +100 pts
+#### 2. `src/core/` — Main Source Code
 
-Lift 2 Restored (Fuse + Lift Pass): +40 pts
+Contains the C++ implementation files responsible for the game's functionality.
 
-Security Cabinet Unlocked: +30 pts
+- `main_core.cpp` – Main entry point of the game.
+- `level.cpp` – Building and room management.
+- `simulator.cpp` – Main gameplay simulation and player interactions.
+- `physics.cpp` – Movement rules and resource calculations.
+- `switches.cpp` – Switches and interactive game mechanics.
+- `logger.cpp` – Game event and activity logging.
+- `util.cpp` – Helper and utility functions.
+- `viewer_iface_core.cpp` – Core implementation of the viewer interface.
 
-Clue Digits Discovered (x3): +30 pts
+#### 3. `data/` — Game Data
 
-Master Key & Train Key Collected: +20 pts
+Stores the files required to initialize and configure the game environment.
 
-Authors
-[Your Name] — Roll No: [Your Roll Number]
-(Add partner details here if working in a group of two)
+- `building.txt` – Contains the static building map, room layout, and connectivity information.
+- `initial-state.txt` – Defines the initial player state, resources, inventory, and mission progress.
+- Input test files – Store predefined inputs used for testing game scenarios.
+
+#### 4. `out/` — Game Output
+
+Contains files generated during gameplay.
+
+- `savegame.txt` – Stores the current game state, allowing the player to resume a previous session.
+- `game_summary.txt` – Contains the final game report, including score, remaining resources, completed objectives, and session information.
+
+#### 5. `docs/` — Project Documentation
+
+Contains visual documentation explaining the game's design and functionality.
+
+- `Project_Diagram.jpg` – Overall project architecture.
+- `Flowchart.png` – Flowchart illustrating the game logic and execution flow.
+- `ConsoleUI.png` – Visual representation of the console interface.
+
+## 💾 Game State and Persistence
+
+The game maintains important information throughout each session, including:
+
+- Player's current floor and room.
+- Remaining Energy and Time.
+- Current score.
+- Collected inventory items.
+- Rescue and mission completion status.
+- Lift functionality and remaining emergency trips.
+
+The save system stores the current game state in `savegame.txt`, allowing gameplay to continue from a previously saved session.
+
+When a session ends, `game_summary.txt` records the final results and completed objectives.
+
+## 🏆 Mission Completion
+
+The mission is successfully completed when the player fulfills the required rescue and preparation objectives and reaches the final boarding platform to prepare and board the train.
+
+The player's performance is reflected in the final score, which rewards important discoveries, successful rescues, puzzle completion, transportation restoration, and overall mission victory.
+
+---
+
+**THE LAST TRAIN** is a game of exploration, puzzle-solving, resource management, and strategic decision-making, where every move matters and every second brings the player closer to either rescue or failure.
