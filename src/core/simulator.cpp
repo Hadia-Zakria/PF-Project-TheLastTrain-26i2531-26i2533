@@ -241,3 +241,173 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
 							entityCount--;
 							return true;
 }
+bool handleInspectCommand(int currentFloor, int currentRoom,
+int& energy, int& time,
+const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+int entityCount,
+bool objectives[NUM_OBJECTIVES], int& score){
+applyResourceDelta(energy,time,COST_INSPECT_ENERGY,COST_INSPECT_TIME);
+renderRoomDetails(currentFloor,currentRoom,roomEntities,entityCount);
+
+for(int i=0;i<entityCount;i++){
+char c=roomEntities[currentFloor-1][currentRoom-1][i];
+if(c==ENT_CLUE_4 && !objectives[OBJ_CLUE_4]){
+objectives[OBJ_CLUE_4]=true;
+applyScoreDelta(score,SCORE_CLUE_FOUND);
+cout<<"Found clue 4"<<endl;
+}
+else if(c==ENT_CLUE_2 && !objectives[OBJ_CLUE_2]){
+objectives[OBJ_CLUE_2]=true;
+applyScoreDelta(score,SCORE_CLUE_FOUND);
+cout<<"Found clue 2"<<endl;
+}
+else if(c==ENT_CLUE_7 && !objectives[OBJ_CLUE_7]){
+objectives[OBJ_CLUE_7]=true;
+applyScoreDelta(score,SCORE_CLUE_FOUND);
+cout<<"Found clue 7"<<endl;
+}
+}
+return true;
+}
+
+bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
+int& energy, int& time, int& score,
+char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
+bool objectives[NUM_OBJECTIVES]){
+// fuse in F3-R4
+if(itemSymbol==ENT_FUSE){
+if(currentFloor!=3 || currentRoom!=4){
+cout<<"Go to F3-R4 to use fuse"<<endl;
+return false;
+}
+if(installFuseControlPanel(inventory,inventoryCount,objectives,score)){
+applyResourceDelta(energy,time,COST_ITEM_USE_ENERGY,COST_ITEM_USE_TIME);
+cout<<"Fuse installed"<<endl;
+return true;
+}
+cout<<"Cannot use fuse"<<endl;
+return false;
+}
+
+// train key in F5-R2
+if(itemSymbol==ENT_CABINET_TRAIN_KEY){
+if(currentFloor!=5 || currentRoom!=2){
+cout<<"Go to F5-R2 to prepare train"<<endl;
+return false;
+}
+if(!objectives[OBJ_TRAIN_KEY] || !objectives[OBJ_PASSENGER_RESCUED] || !objectives[OBJ_CAT_SECURED]){
+cout<<"Complete requirements first"<<endl;
+return false;
+}
+objectives[OBJ_TRAIN_PREPARED]=true;
+applyResourceDelta(energy,time,COST_ITEM_USE_ENERGY,COST_ITEM_USE_TIME);
+applyScoreDelta(score,SCORE_PREPARE_TRAIN);
+cout<<"Train prepared"<<endl;
+return true;
+}
+
+cout<<"Cannot use item"<<endl;
+return false;
+}
+
+bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES]){
+if(energy<=0 || time<=0)
+return true;
+if(objectives[OBJ_TRAIN_PREPARED] && objectives[OBJ_PASSENGER_RESCUED] && objectives[OBJ_CAT_SECURED])
+return true;
+return false;
+}
+
+void runSimulation(int& playerFloor, int& playerRoom,
+int& energy, int& time, int& score,
+char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
+bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft,
+char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
+char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]){
+
+int opt;
+cout<<"1. New Game\n2. Load Game\nChoice: ";
+cin>>opt;
+
+if(opt==2){
+if(loadGameStateFromFile("out/savegame.txt",playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,objectives,emergencyTripsLeft,roomEntities,entityCounts))
+cout<<"Loaded"<<endl;
+else
+cout<<"Load failed"<<endl;
+}
+else{
+cout<<"Enter start floor (1-5): ";
+cin>>playerFloor;
+cout<<"Enter start room (1-4): ";
+cin>>playerRoom;
+}
+
+int ch=0;
+while(true){
+renderDashboard(playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,emergencyTripsLeft);
+renderAsciiBuilding(playerFloor,playerRoom);
+
+cout<<"\n1. Move\n2. Inspect\n3. Collect\n4. Use\n5. Unlock Cabinet\n6. Objectives\n7. Save\n8. Exit\nChoice: ";
+cin>>ch;
+
+if(ch==1){
+int tf,tr;
+cout<<"Floor: ";
+cin>>tf;
+cout<<"Room: ";
+cin>>tr;
+handleMoveCommand(tf,tr,playerFloor,playerRoom,energy,time,horizontalConn,inventory,inventoryCount,emergencyTripsLeft,objectives[OBJ_LIFT2_ACTIVE]);
+}
+else if(ch==2){
+handleInspectCommand(playerFloor,playerRoom,energy,time,roomEntities,entityCounts[playerFloor-1][playerRoom-1],objectives,score);
+}
+else if(ch==3){
+char sym;
+cout<<"Symbol: ";
+cin>>sym;
+if(handleCollectCommand(sym,playerFloor,playerRoom,energy,time,score,roomEntities,entityCounts[playerFloor-1][playerRoom-1],inventory,inventoryCount,objectives)){
+if(sym==ENT_EMERGENCY_CARD)
+emergencyTripsLeft=3;
+}
+}
+else if(ch==4){
+char sym;
+cout<<"Symbol: ";
+cin>>sym;
+handleUseCommand(sym,playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,objectives);
+}
+else if(ch==5){
+char code[20];
+cout<<"Code: ";
+cin>>code;
+handleUnlockCabinetCommand(code,playerFloor,playerRoom,objectives,score,roomEntities,entityCounts[playerFloor-1][playerRoom-1]);
+}
+else if(ch==6){
+renderObjectivesChecklist(objectives);
+}
+else if(ch==7){
+saveGameStateToFile("out/savegame.txt",playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,objectives,emergencyTripsLeft,roomEntities,entityCounts);
+cout<<"Saved"<<endl;
+}
+else if(ch==8){
+writeGameSummaryReport("out/game_summary.txt",score,energy,time,objectives,false);
+break;
+}
+
+if(checkEndConditions(energy,time,objectives)){
+if(energy<=0 || time<=0){
+objectives[OBJ_MISSION_FAILED]=true;
+cout<<"Game Over"<<endl;
+writeGameSummaryReport("out/game_summary.txt",score,energy,time,objectives,false);
+}
+else{
+objectives[OBJ_MISSION_WON]=true;
+applyScoreDelta(score,SCORE_MISSION_VICTORY);
+cout<<"You Win! Score: "<<score<<endl;
+writeGameSummaryReport("out/game_summary.txt",score,energy,time,objectives,true);
+}
+break;
+}
+}
+}
