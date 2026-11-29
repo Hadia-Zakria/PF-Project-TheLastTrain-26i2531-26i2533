@@ -220,3 +220,11 @@ The player's performance is reflected in the final score, which rewards importan
 ---
 
 **THE LAST TRAIN** is a game of exploration, puzzle-solving, resource management, and strategic decision-making, where every move matters and every second brings the player closer to either rescue or failure.
+
+## 👨‍💻 Authors
+
+**Developed by:** Hadia Zakria & Jannat Muneeb
+**Project:** THE LAST TRAIN
+**Language:** C++
+
+This project was developed as a C++ game project, focusing on building exploration, puzzle-solving, resource management, and interactive gameplay.
