@@ -255,17 +255,17 @@ char c=roomEntities[currentFloor-1][currentRoom-1][i];
 if(c==ENT_CLUE_4 && !objectives[OBJ_CLUE_4]){
 objectives[OBJ_CLUE_4]=true;
 applyScoreDelta(score,SCORE_CLUE_FOUND);
-cout<<"Found clue 4"<<endl;
+cout<<"Clue 4 founded"<<endl;
 }
 else if(c==ENT_CLUE_2 && !objectives[OBJ_CLUE_2]){
 objectives[OBJ_CLUE_2]=true;
 applyScoreDelta(score,SCORE_CLUE_FOUND);
-cout<<"Found clue 2"<<endl;
+cout<<"Clue 2 founded"<<endl;
 }
 else if(c==ENT_CLUE_7 && !objectives[OBJ_CLUE_7]){
 objectives[OBJ_CLUE_7]=true;
 applyScoreDelta(score,SCORE_CLUE_FOUND);
-cout<<"Found clue 7"<<endl;
+cout<<"Clue 7 founded"<<endl;
 }
 }
 return true;
@@ -286,7 +286,7 @@ applyResourceDelta(energy,time,COST_ITEM_USE_ENERGY,COST_ITEM_USE_TIME);
 cout<<"Fuse installed"<<endl;
 return true;
 }
-cout<<"Cannot use fuse"<<endl;
+cout<<"Fuse cannot be used"<<endl;
 return false;
 }
 
@@ -297,7 +297,7 @@ cout<<"Go to F5-R2 to prepare train"<<endl;
 return false;
 }
 if(!objectives[OBJ_TRAIN_KEY] || !objectives[OBJ_PASSENGER_RESCUED] || !objectives[OBJ_CAT_SECURED]){
-cout<<"Complete requirements first"<<endl;
+cout<<"Complete objectives first."<<endl;
 return false;
 }
 objectives[OBJ_TRAIN_PREPARED]=true;
@@ -307,7 +307,7 @@ cout<<"Train prepared"<<endl;
 return true;
 }
 
-cout<<"Cannot use item"<<endl;
+cout<<"Unable to use item"<<endl;
 return false;
 }
 
