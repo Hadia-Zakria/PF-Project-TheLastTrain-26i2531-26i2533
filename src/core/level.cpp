@@ -418,15 +418,32 @@ bool loadBuildingMap(const char* filename,
 							 	file.close();
 							 	return false;
 								}
-								if(entityCounts[floorInd][i]>=MAX_ENTITIES_PER_ROOM){
-									cout<<"Error:Entities per room has reached its maximum capacity"<<endl;
-									file.close();
-							 	    return false;
+								
+								int requiredSlots = 0;
+								if(symbol == ENT_ENERGY_PACK){
+									requiredSlots = 2;
 								}
-								int index=entityCounts[floorInd][i];
-								roomEntities[floorInd][i][index]=symbol;
+								else{
+									requiredSlots = 1;
+								}
+
+								if((entityCounts[floorInd][i] + requiredSlots) > MAX_ENTITIES_PER_ROOM){
+								    cout<<"Error:Entities per room has reached its maximum capacity"<<endl;
+								    file.close();
+								    return false;
+								}
+								
+								int index = entityCounts[floorInd][i];
+								
+								roomEntities[floorInd][i][index] = symbol;
 								entityCounts[floorInd][i]++;
-							}
+								
+								if(symbol == ENT_ENERGY_PACK){
+								    index = entityCounts[floorInd][i];
+								    roomEntities[floorInd][i][index] = symbol;
+								    entityCounts[floorInd][i]++;
+								}
+								}
 							}
 							if(floorCount==NUM_FLOORS){
 								break;
