@@ -3,7 +3,7 @@
 
 
 
-//Lift 1 only connects floor1 and floor2
+//Lift 1 connects floor1 and floor2
 bool canUseLift1(int fromFloor, int toFloor){
     if (fromFloor ==1 && toFloor ==2)
     return true;
@@ -12,12 +12,12 @@ bool canUseLift1(int fromFloor, int toFloor){
     return false;
 }
 
-//Lift 2 only stops at floors2,4 and 5
+//Lift 2 connects floors2,4 and 5
 bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergencyTripsLeft){
     bool validFrom= (fromFloor == 2 || fromFloor == 4 || fromFloor == 5);
     bool validTo= (toFloor == 2 || toFloor == 4 || toFloor == 5);
 
-    if(!valiFrom || !validTo)
+    if(!validFrom || !validTo)
     return false;
     if(fromFloor == toFloor)
     return false;
@@ -39,7 +39,7 @@ bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventor
  return false;
 }
 
-//Taking the fuse out of the inventory and installing it in the control panel
+//Taking the fuse out of the inventory(removing it) and installing it in the control panel(setting objectives[OBJ_FUSE_INSTALLED] = true)
 bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& score){
     if(objectives[OBJ_FUSE_INSTALLED])
     return false;                 //fuse is already installed
@@ -55,7 +55,7 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
     if (position == -1)
     return false;   //player does not have the fuse
 
-    //removing it by shifting items one step left
+    //removing fuse from inventory by shifting items one step left
     for (int i = position; i < inventoryCount - 1; i++) {
         inventory[i] = inventory[i + 1];
     }
