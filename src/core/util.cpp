@@ -53,9 +53,8 @@ void printHeader(const char* title){
 }
 
 
-void clearScreen(){
-	system("cls");//remove
-	system("clear");
+void clearScreen() {
+    cout << "\n========================================\n";
 }
 
 
