@@ -1,0 +1,17 @@
+=== THE LAST TRAIN - GAME SUMMARY ===
+Status: DEFEAT
+Final Score: 10
+Remaining Energy: 95
+Remaining Time: 46
+--- Objectives ---
+Master Key Collected: YES
+Clue 4 Found: NO
+Clue 2 Found: NO
+Clue 7 Found: NO
+Cabinet Unlocked: NO
+Train Key Acquired: NO
+Fuse Installed: NO
+Lift Pass Collected: NO
+Passenger Rescued: NO
+Cat Secured: NO
+Train Prepared: NO
