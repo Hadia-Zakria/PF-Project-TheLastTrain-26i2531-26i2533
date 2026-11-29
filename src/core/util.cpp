@@ -38,7 +38,7 @@ bool stringEquals(const char*a,const char*b){
 	while(a[i]!='\0'){
 	  if(a[i]!=b[i])
 	    return false;
-	    i++;
+	  i++;
 } 
     return true;
 }
